@@ -19,13 +19,13 @@ jobs:
                   
             - uses: actions/setup-dotnet@v5
               with:
-                dotnet-version: '9.0.311'
+                dotnet-version: '10.0.300'
 
             - name: Install .NET MAUI Workload
-              run: dotnet workload install maui@9.0.311
+              run: dotnet workload install maui --version 10.0.303.1
 
             - name: Build
-              run: dotnet publish -f net9.0-android
+              run: dotnet publish -f net10.0-android
               working-directory: VSM.Samples
     iOS:
         runs-on: macos-15
@@ -34,7 +34,7 @@ jobs:
                   
             - uses: actions/setup-dotnet@v5
               with:
-                dotnet-version: '9.0.311'
+                dotnet-version: '10.0.300'
 
             # Fixes error when using newer NuGet packages that require a minimum version of Xcode
             - name: Use Latest Xcode
@@ -43,10 +43,10 @@ jobs:
                   xcode-version: '26.0.1'
 
             - name: Install .NET MAUI Workload
-              run: dotnet workload install maui --ignore-failed-sources --version 9.0.311 --source https://api.nuget.org/v3/index.json
+              run: dotnet workload install maui --ignore-failed-sources --version 10.0.303.1 --source https://api.nuget.org/v3/index.json
 
             - name: Build
-              run: dotnet publish -f net9.0-ios /p:EnableCodeSigning=false
+              run: dotnet publish -f net10.0-ios /p:EnableCodeSigning=false
               working-directory: VSM.Samples
     Windows:
         runs-on: windows-latest
@@ -55,7 +55,7 @@ jobs:
                   
             - uses: actions/setup-dotnet@v5
               with:
-                dotnet-version: '9.0.311'
+                dotnet-version: '10.0.300'
 
             - name: "Update windows SDK"
               uses: fbactions/setup-winsdk@v1
@@ -63,8 +63,8 @@ jobs:
                 winsdk-build-version: '19041'
 
             - name: Install .NET MAUI Workload
-              run: dotnet workload install maui@9.0.311
+              run: dotnet workload install maui --version 10.0.303.1
 
             - name: Build
-              run: dotnet publish -f net9.0-windows10.0.19041.0
+              run: dotnet publish -f net10.0-windows10.0.19041.0
               working-directory: VSM.Samples
